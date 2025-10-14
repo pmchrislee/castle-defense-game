@@ -1,0 +1,708 @@
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+    color: white;
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+#game-container {
+    max-width: 400px;
+    margin: 0 auto;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: #1a1a2e;
+    position: relative;
+}
+
+/* Header */
+.game-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(10px);
+}
+
+.currency-display {
+    display: flex;
+    gap: 10px;
+}
+
+.coin-display {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    background: rgba(255, 215, 0, 0.2);
+    padding: 8px 12px;
+    border-radius: 20px;
+    font-weight: bold;
+}
+
+.diamond-display {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    background: rgba(0, 191, 255, 0.2);
+    padding: 8px 12px;
+    border-radius: 20px;
+    font-weight: bold;
+    border: 2px solid #00BFFF;
+}
+
+.coin-icon {
+    font-size: 16px;
+}
+
+.back-btn {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 24px;
+    cursor: pointer;
+    margin-right: 15px;
+}
+
+#screen-title {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+/* Screen Management */
+.screen {
+    display: none;
+    flex: 1;
+    padding: 20px;
+    overflow-y: auto;
+}
+
+.screen.active {
+    display: block;
+}
+
+/* Combat Screen */
+.castle-section {
+    margin-bottom: 30px;
+}
+
+.castle-section h2 {
+    font-size: 20px;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.castle-container {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.castle-image {
+    width: 200px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 10px;
+}
+
+.health-bar {
+    width: 100%;
+    height: 20px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+    overflow: hidden;
+    position: relative;
+}
+
+.health-fill {
+    height: 100%;
+    transition: width 0.3s ease;
+}
+
+.player-health {
+    background: linear-gradient(90deg, #4CAF50, #8BC34A);
+}
+
+.player-health.damaged {
+    background: linear-gradient(90deg, #FF9800, #FFB74D);
+}
+
+.computer-health {
+    background: linear-gradient(90deg, #F44336, #FF5722);
+}
+
+.computer-health.damaged {
+    background: linear-gradient(90deg, #FF9800, #FFB74D);
+}
+
+.enemy-health {
+    background: linear-gradient(90deg, #FF9800, #FFC107);
+}
+
+.health-label {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 12px;
+    font-weight: bold;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.7);
+}
+
+/* Enemies Section */
+.enemies-section {
+    margin: 20px 0;
+    padding-top: 20px;
+}
+
+.enemies-section h3 {
+    font-size: 18px;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.enemies-container {
+    display: flex;
+    justify-content: space-around;
+    gap: 20px;
+}
+
+.octopus {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.octopus:hover {
+    transform: scale(1.05);
+}
+
+.octopus-with-weapon {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.octopus-image {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 50%;
+    margin-bottom: 8px;
+}
+
+.weapon-on-octopus {
+    position: absolute;
+    top: -10px;
+    right: -10px;
+    font-size: 24px;
+    background: rgba(0, 0, 0, 0.7);
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #FFD700;
+}
+
+.enemy-health {
+    width: 80px;
+    height: 8px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+/* Move Bars Section */
+.move-bars-section {
+    margin: 30px 0;
+    text-align: center;
+}
+
+.super-move-section, .mega-move-section {
+    margin: 15px 0;
+}
+
+.move-bar-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.super-move-bar, .mega-move-bar {
+    width: 100%;
+    height: 20px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.super-move-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #2196F3, #03DAC6);
+    transition: width 0.3s ease;
+}
+
+.mega-move-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #FF5722, #FF9800);
+    transition: width 0.3s ease;
+}
+
+.move-text {
+    font-size: 14px;
+    font-weight: bold;
+    color: #03DAC6;
+}
+
+.mega-move-section .move-text {
+    color: #FF5722;
+}
+
+/* Weapon Selector */
+.weapon-selector {
+    margin: 20px 0;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    padding: 15px;
+}
+
+.weapon-selector h3 {
+    font-size: 16px;
+    margin-bottom: 10px;
+    color: #2196F3;
+}
+
+.current-weapon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 15px;
+    padding: 10px;
+    background: rgba(33, 150, 243, 0.2);
+    border-radius: 8px;
+}
+
+.current-weapon .weapon-icon {
+    font-size: 24px;
+}
+
+.current-weapon .weapon-name {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.weapon-switch-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.weapon-switch-btn {
+    background: linear-gradient(135deg, #2196F3, #1976D2);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.weapon-switch-btn:hover {
+    background: linear-gradient(135deg, #1976D2, #1565C0);
+    transform: scale(1.1);
+}
+
+.weapon-switch-btn:active {
+    transform: scale(0.95);
+}
+
+/* Action Button */
+.action-btn {
+    width: 100%;
+    padding: 15px;
+    background: linear-gradient(135deg, #2196F3, #1976D2);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 20px;
+}
+
+.action-btn:hover {
+    background: linear-gradient(135deg, #1976D2, #1565C0);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(33, 150, 243, 0.4);
+}
+
+.action-btn:active {
+    transform: translateY(0);
+}
+
+/* Upgrades Screen */
+.upgrades-content h2 {
+    font-size: 24px;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.weapons-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.weapon-item {
+    display: flex;
+    align-items: center;
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+}
+
+.weapon-item:hover {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: #2196F3;
+    transform: translateY(-2px);
+}
+
+.weapon-icon {
+    font-size: 32px;
+    margin-right: 15px;
+}
+
+.weapon-info {
+    flex: 1;
+}
+
+.weapon-info h3 {
+    font-size: 18px;
+    margin-bottom: 5px;
+}
+
+.weapon-info p {
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.weapon-cost {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    background: rgba(33, 150, 243, 0.2);
+    padding: 8px 12px;
+    border-radius: 20px;
+    font-weight: bold;
+}
+
+.cost-icon {
+    font-size: 16px;
+}
+
+.cost-amount {
+    font-size: 16px;
+}
+
+/* Superweapons Section */
+.superweapons-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.superweapons-list .weapon-item {
+    border: 2px solid #00BFFF;
+    background: rgba(0, 191, 255, 0.1);
+}
+
+.superweapons-list .weapon-cost {
+    background: rgba(0, 191, 255, 0.3);
+    border: 1px solid #00BFFF;
+}
+
+.diamond-icon {
+    font-size: 16px;
+}
+
+/* Settings Screen */
+.settings-content {
+    padding: 20px 0;
+}
+
+.settings-content h2 {
+    font-size: 24px;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.settings-section {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.settings-section h3 {
+    font-size: 18px;
+    margin-bottom: 15px;
+    color: #2196F3;
+}
+
+.setting-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.setting-item:last-child {
+    border-bottom: none;
+}
+
+.setting-item label {
+    font-size: 16px;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.setting-item input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    accent-color: #2196F3;
+}
+
+.info-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.info-item:last-child {
+    border-bottom: none;
+}
+
+.info-label {
+    font-size: 16px;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.info-value {
+    font-size: 16px;
+    font-weight: bold;
+    color: #4CAF50;
+}
+
+/* Victory Screen */
+.victory-content {
+    text-align: center;
+    padding: 20px 0;
+}
+
+.coin-reward {
+    background: rgba(255, 215, 0, 0.2);
+    border-radius: 10px;
+    padding: 15px;
+    margin: 20px 0;
+    border: 2px solid #FFD700;
+}
+
+.coin-reward h3 {
+    font-size: 18px;
+    margin-bottom: 10px;
+    color: #FFD700;
+}
+
+.reward-amount {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-size: 24px;
+    font-weight: bold;
+    color: #FFD700;
+}
+
+.victory-title {
+    font-size: 32px;
+    color: #4CAF50;
+    margin-bottom: 15px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.victory-message {
+    font-size: 16px;
+    margin-bottom: 20px;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.victory-image {
+    margin: 20px 0;
+}
+
+.victory-castle {
+    font-size: 80px;
+    margin-bottom: 20px;
+}
+
+.match-stats {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    padding: 20px;
+    margin: 20px 0;
+}
+
+.match-stats h3 {
+    font-size: 20px;
+    margin-bottom: 15px;
+    color: #2196F3;
+}
+
+.stat-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.stat-item:last-child {
+    border-bottom: none;
+}
+
+.stat-label {
+    font-size: 16px;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.stat-value {
+    font-size: 16px;
+    font-weight: bold;
+    color: #4CAF50;
+}
+
+/* Navigation Bar */
+.nav-bar {
+    display: flex;
+    background: rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(10px);
+    padding: 10px 0;
+    margin-top: auto;
+}
+
+.nav-item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: none;
+    border: none;
+    color: rgba(255, 255, 255, 0.6);
+    cursor: pointer;
+    padding: 10px;
+    transition: all 0.3s ease;
+}
+
+.nav-item.active {
+    color: #2196F3;
+}
+
+.nav-item:hover {
+    color: white;
+}
+
+.nav-icon {
+    font-size: 24px;
+    margin-bottom: 5px;
+}
+
+.nav-label {
+    font-size: 12px;
+    font-weight: 500;
+}
+
+/* Responsive Design */
+@media (max-width: 480px) {
+    #game-container {
+        max-width: 100%;
+    }
+    
+    .castle-image {
+        width: 150px;
+        height: 120px;
+    }
+    
+    .octopus-image {
+        width: 60px;
+        height: 60px;
+    }
+    
+    .enemies-container {
+        gap: 10px;
+    }
+}
+
+/* Animation Classes */
+@keyframes shoot {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+.shoot-animation {
+    animation: shoot 0.3s ease;
+}
+
+@keyframes damage {
+    0% { background-color: rgba(255, 0, 0, 0.3); }
+    100% { background-color: transparent; }
+}
+
+.damage-animation {
+    animation: damage 0.5s ease;
+}
+
+/* Flamethrower specific styles */
+.flamethrower-active {
+    background: linear-gradient(135deg, #FF5722, #FF9800) !important;
+    box-shadow: 0 0 20px rgba(255, 87, 34, 0.6);
+}
+
+.flamethrower-active::after {
+    content: "🔥";
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 20px;
+}
+
+/* Grass Background - Removed */

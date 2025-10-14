@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Castle Defense - Fight the Octopuses!</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="game-container">
+        <!-- Header -->
+        <header class="game-header">
+            <button id="back-btn" class="back-btn">←</button>
+            <h1 id="screen-title">Combat</h1>
+            <div class="currency-display">
+                <div class="coin-display">
+                    <span class="coin-icon">🪙</span>
+                    <span id="coin-count">100</span>
+                </div>
+                <div class="diamond-display">
+                    <span class="diamond-icon">💎</span>
+                    <span id="diamond-count">0</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Game Screen -->
+        <div id="combat-screen" class="screen active">
+            <!-- Enemies with Weapons at Top -->
+            <div class="enemies-section">
+                <h3>Enemy Octopuses</h3>
+                <div class="enemies-container">
+                    <div class="octopus enemy" data-enemy="1">
+                        <div class="octopus-with-weapon">
+                            <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgdmlld0JveD0iMCAwIDEwMCAxMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxjaXJjbGUgY3g9IjUwIiBjeT0iNDAiIHI9IjMwIiBmaWxsPSIjQ0M4ODAwIi8+CjxwYXRoIGQ9Ik0yMCA2MEM0MCA4MCA2MCA5MCA4MCA4MEw5MCA3MEM4MCA2MCA3MCA1MCA2MCA0MEM1MCAzMCA0MCA0MCIgZmlsbD0iI0NDODgwMCIvPgo8Y2lyY2xlIGN4PSI0NSIgY3k9IjM1IiByPSI1IiBmaWxsPSIjMDAwIi8+CjxjaXJjbGUgY3g9IjU1IiBjeT0iMzUiIHI9IjUiIGZpbGw9IiMwMDAiLz4KPC9zdmc+" alt="Octopus 1" class="octopus-image">
+                            <div class="weapon-on-octopus">🔫</div>
+                        </div>
+                        <div class="enemy-health">
+                            <div class="health-fill enemy-health" style="width: 100%"></div>
+                        </div>
+                    </div>
+                    <div class="octopus enemy" data-enemy="2">
+                        <div class="octopus-with-weapon">
+                            <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgdmlld0JveD0iMCAwIDEwMCAxMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxjaXJjbGUgY3g9IjUwIiBjeT0iNDAiIHI9IjMwIiBmaWxsPSIjQ0M4ODAwIi8+CjxwYXRoIGQ9Ik0yMCA2MEM0MCA4MCA2MCA5MCA4MCA4MEw5MCA3MEM4MCA2MCA3MCA1MCA2MCA0MEM1MCAzMCA0MCA0MCIgZmlsbD0iI0NDODgwMCIvPgo8Y2lyY2xlIGN4PSI0NSIgY3k9IjM1IiByPSI1IiBmaWxsPSIjMDAwIi8+CjxjaXJjbGUgY3g9IjU1IiBjeT0iMzUiIHI9IjUiIGZpbGw9IiMwMDAiLz4KPC9zdmc+" alt="Octopus 2" class="octopus-image">
+                            <div class="weapon-on-octopus">🔫</div>
+                        </div>
+                        <div class="enemy-health">
+                            <div class="health-fill enemy-health" style="width: 100%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Player Castle -->
+            <div class="castle-section">
+                <h2>Your Castle</h2>
+                <div class="castle-container">
+                    <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjE1MCIgdmlld0JveD0iMCAwIDIwMCAxNTAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIyMDAiIGhlaWdodD0iMTUwIiBmaWxsPSIjRjVGNUY1Ii8+CjxyZWN0IHg9IjUwIiB5PSI1MCIgd2lkdGg9IjEwMCIgaGVpZ2h0PSIxMDAiIGZpbGw9IiNEOUQ5RDkiLz4KPHJlY3QgeD0iNjAiIHk9IjMwIiB3aWR0aD0iODAiIGhlaWdodD0iMjAiIGZpbGw9IiNEOUQ5RDkiLz4KPHJlY3QgeD0iNzAiIHk9IjEwIiB3aWR0aD0iNjAiIGhlaWdodD0iMjAiIGZpbGw9IiNEOUQ5RDkiLz4KPC9zdmc+" alt="Your Castle" class="castle-image">
+                    <div class="health-bar">
+                        <div class="health-fill player-health" style="width: 100%"></div>
+                        <span class="health-label">Your Castle</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Computer Castle -->
+            <div class="castle-section">
+                <h2>Computer Castle</h2>
+                <div class="castle-container">
+                    <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjE1MCIgdmlld0JveD0iMCAwIDIwMCAxNTAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIyMDAiIGhlaWdodD0iMTUwIiBmaWxsPSIjRjVGNUY1Ii8+CjxyZWN0IHg9IjUwIiB5PSI1MCIgd2lkdGg9IjEwMCIgaGVpZ2h0PSIxMDAiIGZpbGw9IiNEOUQ5RDkiLz4KPHJlY3QgeD0iNjAiIHk9IjMwIiB3aWR0aD0iODAiIGhlaWdodD0iMjAiIGZpbGw9IiNEOUQ5RDkiLz4KPHJlY3QgeD0iNzAiIHk9IjEwIiB3aWR0aD0iNjAiIGhlaWdodD0iMjAiIGZpbGw9IiNEOUQ5RDkiLz4KPC9zdmc+" alt="Computer Castle" class="castle-image">
+                    <div class="health-bar">
+                        <div class="health-fill computer-health" style="width: 100%"></div>
+                        <span class="health-label">Computer Castle</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Super Move and Mega Move Bars -->
+            <div class="move-bars-section">
+                <div class="super-move-section">
+                    <div class="move-bar-container">
+                        <div class="super-move-bar">
+                            <div class="super-move-fill" style="width: 0%"></div>
+                        </div>
+                        <span class="move-text">Super Move: 1,000 Cannons</span>
+                    </div>
+                </div>
+                
+                <div class="mega-move-section">
+                    <div class="move-bar-container">
+                        <div class="mega-move-bar">
+                            <div class="mega-move-fill" style="width: 0%"></div>
+                        </div>
+                        <span class="move-text">Mega Move: 5,000 Cannons</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Weapon Selector -->
+            <div class="weapon-selector">
+                <h3>Current Weapon</h3>
+                <div id="current-weapon-display" class="current-weapon">
+                    <span class="weapon-icon">🔫</span>
+                    <span class="weapon-name">Cannon</span>
+                </div>
+                <div class="weapon-switch-buttons">
+                    <button id="prev-weapon" class="weapon-switch-btn">←</button>
+                    <button id="next-weapon" class="weapon-switch-btn">→</button>
+                </div>
+            </div>
+
+            <!-- Action Button -->
+            <button id="shoot-btn" class="action-btn">Shoot</button>
+        </div>
+
+        <!-- Upgrades Screen -->
+        <div id="upgrades-screen" class="screen">
+            <div class="upgrades-content">
+                <h2>Weapons</h2>
+                <div class="weapons-list">
+                    <div class="weapon-item" data-weapon="grenades">
+                        <div class="weapon-icon">💣</div>
+                        <div class="weapon-info">
+                            <h3>Grenades</h3>
+                            <p>Explosive projectiles for area damage.</p>
+                        </div>
+                        <div class="weapon-cost">
+                            <span class="cost-icon">🪙</span>
+                            <span class="cost-amount">10</span>
+                        </div>
+                    </div>
+                    <div class="weapon-item" data-weapon="arrows">
+                        <div class="weapon-icon">🏹</div>
+                        <div class="weapon-info">
+                            <h3>Arrows</h3>
+                            <p>Rapid-fire projectiles for quick attacks.</p>
+                        </div>
+                        <div class="weapon-cost">
+                            <span class="cost-icon">🪙</span>
+                            <span class="cost-amount">20</span>
+                        </div>
+                    </div>
+                    <div class="weapon-item" data-weapon="flamethrower">
+                        <div class="weapon-icon">🔥</div>
+                        <div class="weapon-info">
+                            <h3>Flamethrower</h3>
+                            <p>Hold to shoot a continuous flame.</p>
+                        </div>
+                        <div class="weapon-cost">
+                            <span class="cost-icon">🪙</span>
+                            <span class="cost-amount">30</span>
+                        </div>
+                    </div>
+                    <div class="weapon-item" data-weapon="paint-blaster">
+                        <div class="weapon-icon">🎨</div>
+                        <div class="weapon-info">
+                            <h3>Paint Blaster</h3>
+                            <p>Colorful projectiles to distract enemies.</p>
+                        </div>
+                        <div class="weapon-cost">
+                            <span class="cost-icon">🪙</span>
+                            <span class="cost-amount">40</span>
+                        </div>
+                    </div>
+                    <div class="weapon-item" data-weapon="rocketship">
+                        <div class="weapon-icon">🚀</div>
+                        <div class="weapon-info">
+                            <h3>Rocketship</h3>
+                            <p>Powerful long-range projectiles.</p>
+                        </div>
+                        <div class="weapon-cost">
+                            <span class="cost-icon">🪙</span>
+                            <span class="cost-amount">50</span>
+                        </div>
+                    </div>
+                    <div class="weapon-item" data-weapon="dart-blaster">
+                        <div class="weapon-icon">🎯</div>
+                        <div class="weapon-info">
+                            <h3>Dart Blaster</h3>
+                            <p>High-precision projectiles with massive damage.</p>
+                        </div>
+                        <div class="weapon-cost">
+                            <span class="cost-icon">🪙</span>
+                            <span class="cost-amount">60</span>
+                        </div>
+                    </div>
+                    <div class="weapon-item" data-weapon="electric-cannon">
+                        <div class="weapon-icon">⚡</div>
+                        <div class="weapon-info">
+                            <h3>Electric Cannon</h3>
+                            <p>Electrified projectiles that shock enemies.</p>
+                        </div>
+                        <div class="weapon-cost">
+                            <span class="cost-icon">🪙</span>
+                            <span class="cost-amount">70</span>
+                        </div>
+                    </div>
+                    <div class="weapon-item" data-weapon="cannon-blaster">
+                        <div class="weapon-icon">💥</div>
+                        <div class="weapon-info">
+                            <h3>Cannon Blaster</h3>
+                            <p>Ultimate cannon with devastating explosive power.</p>
+                        </div>
+                        <div class="weapon-cost">
+                            <span class="cost-icon">🪙</span>
+                            <span class="cost-amount">80</span>
+                        </div>
+                    </div>
+                    <div class="weapon-item" data-weapon="squids">
+                        <div class="weapon-icon">🦑</div>
+                        <div class="weapon-info">
+                            <h3>Squids</h3>
+                            <p>Ink-shooting squids that deal 50 damage.</p>
+                        </div>
+                        <div class="weapon-cost">
+                            <span class="cost-icon">🪙</span>
+                            <span class="cost-amount">90</span>
+                        </div>
+                    </div>
+                    <div class="weapon-item" data-weapon="sticky-gum">
+                        <div class="weapon-icon">🍯</div>
+                        <div class="weapon-info">
+                            <h3>Sticky Gum</h3>
+                            <p>Throwing sticky gum that deals 60 damage.</p>
+                        </div>
+                        <div class="weapon-cost">
+                            <span class="cost-icon">🪙</span>
+                            <span class="cost-amount">100</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <h2>Superweapons</h2>
+                <div class="superweapons-list">
+                    <div class="weapon-item" data-weapon="spray-paint">
+                        <div class="weapon-icon">🎨</div>
+                        <div class="weapon-info">
+                            <h3>Spray Paint</h3>
+                            <p>Colorful spray that deals 55 damage.</p>
+                        </div>
+                        <div class="weapon-cost">
+                            <span class="cost-icon">💎</span>
+                            <span class="cost-amount">5</span>
+                        </div>
+                    </div>
+                    <div class="weapon-item" data-weapon="airplanes">
+                        <div class="weapon-icon">✈️</div>
+                        <div class="weapon-info">
+                            <h3>Airplanes</h3>
+                            <p>Flying machines that deal 100 damage.</p>
+                        </div>
+                        <div class="weapon-cost">
+                            <span class="cost-icon">💎</span>
+                            <span class="cost-amount">8</span>
+                        </div>
+                    </div>
+                    <div class="weapon-item" data-weapon="rock-falling">
+                        <div class="weapon-icon">🪨</div>
+                        <div class="weapon-info">
+                            <h3>Rock Falling</h3>
+                            <p>Click opponent to drop rocks, click self to damage yourself.</p>
+                        </div>
+                        <div class="weapon-cost">
+                            <span class="cost-icon">💎</span>
+                            <span class="cost-amount">10</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Settings Screen -->
+        <div id="settings-screen" class="screen">
+            <div class="settings-content">
+                <h2>Settings</h2>
+                <div class="settings-section">
+                    <h3>Game Settings</h3>
+                    <div class="setting-item">
+                        <label for="sound-toggle">Sound Effects</label>
+                        <input type="checkbox" id="sound-toggle" checked>
+                    </div>
+                    <div class="setting-item">
+                        <label for="music-toggle">Background Music</label>
+                        <input type="checkbox" id="music-toggle" checked>
+                    </div>
+                    <div class="setting-item">
+                        <label for="vibration-toggle">Vibration</label>
+                        <input type="checkbox" id="vibration-toggle" checked>
+                    </div>
+                </div>
+                <div class="settings-section">
+                    <h3>Game Info</h3>
+                    <div class="info-item">
+                        <span class="info-label">Version:</span>
+                        <span class="info-value">1.0.0</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Developer:</span>
+                        <span class="info-value">Castle Defense Team</span>
+                    </div>
+                </div>
+                <button id="reset-game-btn" class="action-btn">Reset Game</button>
+                <button id="clear-save-btn" class="action-btn" style="background: linear-gradient(135deg, #F44336, #D32F2F); margin-top: 10px;">Clear Save Data</button>
+            </div>
+        </div>
+
+        <!-- Victory Screen -->
+        <div id="victory-screen" class="screen">
+            <div class="victory-content">
+                <h2 class="victory-title">Victory!</h2>
+                <p class="victory-message">You successfully defended your castle against the giant octopus!</p>
+                <div class="victory-image">
+                    <div class="victory-castle">🏰</div>
+                </div>
+                <div class="coin-reward">
+                    <h3>Coin Reward</h3>
+                    <div class="reward-amount">
+                        <span class="coin-icon">🪙</span>
+                        <span id="reward-coins">+50</span>
+                    </div>
+                </div>
+                <div class="match-stats">
+                    <h3>Match Stats</h3>
+                    <div class="stat-item">
+                        <span class="stat-label">Damage Dealt:</span>
+                        <span class="stat-value" id="damage-dealt">12,500</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Cannons Fired:</span>
+                        <span class="stat-value" id="cannons-fired">85</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Enemies Defeated:</span>
+                        <span class="stat-value" id="enemies-defeated">20</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Time Survived:</span>
+                        <span class="stat-value" id="time-survived">5 minutes</span>
+                    </div>
+                </div>
+                <button id="play-again-btn" class="action-btn">Play Again</button>
+            </div>
+        </div>
+
+        <!-- Navigation Bar -->
+        <nav class="nav-bar">
+            <button class="nav-item active" data-screen="combat">
+                <span class="nav-icon">⚔️</span>
+                <span class="nav-label">Combat</span>
+            </button>
+            <button class="nav-item" data-screen="upgrades">
+                <span class="nav-icon">🚀</span>
+                <span class="nav-label">Upgrades</span>
+            </button>
+            <button class="nav-item" data-screen="settings">
+                <span class="nav-icon">⚙️</span>
+                <span class="nav-label">Settings</span>
+            </button>
+        </nav>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
